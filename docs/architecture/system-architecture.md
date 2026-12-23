@@ -50,6 +50,11 @@ Pin assignments are deliberately not fixed in this document. They will be added 
 
 ## 3. Firmware layers
 
+The application implementation uses C++17 for component classes and application
+state, with Zephyr's C API used at the board and device boundary. Independent
+C++ component samples live in `firmware/samples/` and become reusable modules
+only after their hardware behavior and API behavior are verified.
+
 1. **Board and Zephyr services:** kernel, device tree, GPIO, ADC, I2C, UART, Wi-Fi and storage drivers.
 2. **Device interfaces:** HC-SR04, IR, LM35 and MPU-6050 acquisition modules; relay output driver.
 3. **Application services:** sensor manager, actuator manager, automation/rule engine and configuration manager.

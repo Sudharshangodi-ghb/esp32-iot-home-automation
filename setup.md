@@ -28,6 +28,14 @@ west build -p always \
 
 A successful build creates `build/zephyr/zephyr.bin`.
 
+Before building ESP32 applications, install the Espressif host packages:
+
+```sh
+west packages pip --install
+export PATH="$HOME/.local/share/pipx/venvs/west/bin:$PATH"
+esptool.py version
+```
+
 ## 3. Optional: flash and check serial output
 
 Connect the board to USB and flash the sample:

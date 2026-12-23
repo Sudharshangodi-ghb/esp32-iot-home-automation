@@ -20,7 +20,9 @@ Develop a single-controller residential home-automation prototype that reads loc
 ### 3.1 In scope for the baseline
 
 - DOIT ESP32 DevKit V1 as the only controller.
-- Zephyr-based firmware written in C.
+- Zephyr-based firmware written in C and C++; C++17 is used for component
+  abstractions and application services, while Zephyr C APIs remain at the
+  driver boundary.
 - HC-SR04 distance sensing.
 - Digital IR obstacle/proximity detection.
 - LM35 analog temperature measurement.

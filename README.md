@@ -17,7 +17,7 @@ repository and continue with [Build the initial firmware](#build-the-initial-fir
 | Controller | DOIT ESP32 DevKit V1 (ESP32-WROOM-32) |
 | Zephyr board target | `doit_esp32_devkit_v1/esp32/procpu` |
 | RTOS | Zephyr |
-| Language | C |
+| Language | C++17 application and component samples |
 | Primary network | Wi-Fi |
 | Remote messaging | MQTT |
 | Sensors | HC-SR04, IR obstacle/proximity sensor, LM35, GY-521 (MPU-6050) |
@@ -46,9 +46,29 @@ The DOIT board has PROCPU and APPCPU targets. This project selects **PROCPU** fo
     ├── README.md
     ├── CMakeLists.txt
     ├── prj.conf
+    ├── samples/
+    │   ├── README.md
+    │   └── gpio_smoke_test/
     └── src/
-        └── main.c
+        └── main.cpp
 ```
+
+## Build component samples
+
+Independent samples are built before integration into the main firmware. The
+first sample exercises onboard GPIO from C++:
+
+```sh
+cd ~/zephyrproject
+west packages pip --install
+export PATH="$HOME/.local/share/pipx/venvs/west/bin:$PATH"
+west build -b doit_esp32_devkit_v1/esp32/procpu \
+  esp32-iot-home-automation/firmware/samples/gpio_smoke_test \
+  --pristine
+```
+
+See [firmware/samples/README.md](firmware/samples/README.md) for the sample
+plan and build procedure.
 
 ## Build the initial firmware
 
@@ -94,4 +114,10 @@ After a successful build, connect the board over USB and use the board-supported
 
 ## Current status
 
-Project documentation and initial firmware scaffolding are committed. The GPIO/UART smoke-test source is ready for local build and hardware validation. Sensor driver integration, Wi-Fi, MQTT and relay control have not yet been implemented.
+The requirements and architecture are established. The main firmware and
+standalone GPIO component sample use C++17 and build for
+`doit_esp32_devkit_v1/esp32/procpu`; flashing and physical LED/button
+verification remain pending hardware validation.
+
+Sensor drivers, relay control, Wi-Fi, MQTT, persistent configuration,
+automation rules and integration tests have not yet been implemented.

@@ -2,7 +2,7 @@
 
 ## Application purpose
 
-The first firmware increment verifies that the repository application builds for the DOIT ESP32 DevKit V1, emits UART logs, blinks the onboard LED and reads the onboard BOOT button.
+The first firmware increment uses C++17 to verify that the repository application builds for the DOIT ESP32 DevKit V1, emits UART logs, blinks the onboard LED and reads the onboard BOOT button.
 
 This is a bring-up baseline, not the final home-automation application. It does not yet initialize external sensors, Wi-Fi, MQTT or relay outputs.
 
@@ -24,6 +24,8 @@ Run inside an initialized Zephyr west workspace with the Zephyr SDK and dependen
 
 ```sh
 west blobs fetch hal_espressif
+west packages pip --install
+export PATH="$HOME/.local/share/pipx/venvs/west/bin:$PATH"
 west build -b doit_esp32_devkit_v1/esp32/procpu <repository-path>/firmware --pristine
 ```
 
@@ -46,6 +48,17 @@ Use the runner and serial-console procedure supported by the installed Zephyr re
 - [ ] Pressing and releasing the BOOT button is reported over UART.
 - [ ] Board revision, Zephyr revision, build command, flash runner and serial settings are recorded.
 
+The C++ GPIO component sample at
+[`samples/gpio_smoke_test`](./samples/gpio_smoke_test/) has completed a
+successful compile/link verification for the configured PROCPU board target.
+Hardware flashing and runtime checks are still to be recorded.
+
 ## Next increment
 
 After successful bring-up, record the verified board revision and start the external hardware pin map. Sensor and relay pins must be checked for pin conflicts, voltage compatibility, safe boot behavior and power-domain implications before they are configured in devicetree.
+
+## Component samples
+
+Independent firmware samples live under [`samples/`](./samples/). Each sample is
+a small Zephyr application that exercises one component or integration concern.
+Build and run a sample before adding it to the main application.
